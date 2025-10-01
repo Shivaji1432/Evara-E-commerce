@@ -39,11 +39,12 @@
       <div class="login-register__container container grid">
         <div class="login">
           <h3 class="section__title">Login</h3>
-          <form class="form grid">
+          <p style="color:red">${error}</p>
+          <form class="form grid" action="/login" method="post">
             <input type="email" placeholder="Your Email" name="email" class="form__input" />
             <input type="password" placeholder="Your Password" name="pass" class="form__input" />
             <div class="form__btn">
-              <button class="btn">Login</button>
+              <input class="btn" type="submit">
             </div>
           </form>
         </div>

@@ -32,8 +32,13 @@ public class ProductServiceImpl implements ProductService {
 
 	@Override
 	public void deleteProduct(int id) {
-		// TODO Auto-generated method stub
+		productRepo.deleteById(id);
 		
+	}
+
+	@Override
+	public List<Product> getProductByCategoryId(int id) {
+		return productRepo.findByCategoryId(id);
 	}
 
 }

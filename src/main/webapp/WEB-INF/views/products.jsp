@@ -300,8 +300,7 @@
 													<c:if
 														test="${product.category != null && product.category.id == cat.id}">
 														 selected
-                                                     </c:if>>
-                                                     ${cat.name}
+                                                     </c:if>> ${cat.name}
 												</option>
 											</c:forEach>
 										</select>
@@ -327,13 +326,13 @@
 											value="${product.stock }">
 									</div>
 									<div class="input-style-1">
-									<div class="mid-width">
-									<c:if test="${not empty product.image}">	
-										<img alt="catogory_img/${product.image}"
-											src="catogory_img/${product.image }">
-										</c:if>	 
+
+										<c:if test="${not empty product.image}">
+											<img alt="catogory_img/${product.image}"
+												src="catogory_img/${product.image }">
+										</c:if>
 										<input type="file" name="file">
-									</div>
+
 									</div>
 
 									<div class="input-style-1">
@@ -355,37 +354,44 @@
 											<tr>
 												<th class="lead-info">ID</th>
 
-												<th class="lead-email">ProductName</th>
+												<th class="lead-info">ProductName</th>
 
-												<th class="lead-phone">Description</th>
+												<th class="lead-info">Description</th>
 
-												<th class="lead-company">Price</th>
+												<th class="lead-info">Price</th>
 
-												<th class="lead-company">Stock</th>
+												<th class="lead-info">Stock</th>
 
-												<th class="lead-company text-center">Image</th>
+												<th class="lead-info text-center">Image</th>
 
-												<th class="lead-company">CategoryName</th>
+												<th class="lead-info">CategoryName</th>
 
-												<th class="lead-company text-center" colspan="2">Action
-												</th>
+												<th class="lead-info text-center" colspan="2">Action</th>
 											</tr>
 											<!-- end table row-->
 										</thead>
 										<tbody>
 											<c:forEach var="prod" items="${products}">
 												<tr>
-													<td>${prod.id}</td>
-													<td>${prod.name}</td>
-													<td>${prod.description}</td>
-													<td>${prod.price}</td>
-													<td>${prod.stock}</td>
-													<td class="text-center"><img
-														src="product_img/${prod.image}" width="50" height="50" /></td>
-													<td class="px-3">${prod.category.name}</td>
-													<td class="px-3"><a href="editproduct?id=${prod.id}"
+													<td class="min-width">${prod.id}</td>
+													<td class="min-width">${prod.name}</td>
+													<td class="min-width">${prod.description}</td>
+													<td class="min-width">${prod.price}</td>
+													<td class="min-width">${prod.stock}</td>
+													<td class="min-width text-center">
+														<div class="lead">
+															<div class="lead-image">
+																<img src="product_img/${prod.image}" width="50"
+																	height="50" />
+															</div>
+														</div>
+													</td>
+													<td class="min-width px-3">${prod.category.name}</td>
+													<td class="min-width px-3"><a
+														href="editproduct?id=${prod.id}"
 														class="btn btn-sm btn-warning">Edit</a></td>
-													<td><a href="deleteproduct?id=${prod.id}"
+													<td class="min-width"><a
+														href="deleteproduct?id=${prod.id}"
 														class="btn btn-sm btn-danger">Delete</a></td>
 
 												</tr>

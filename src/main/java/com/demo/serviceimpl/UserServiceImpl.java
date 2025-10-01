@@ -8,12 +8,13 @@ import org.springframework.stereotype.Service;
 import com.demo.model.User;
 import com.demo.repo.UserRepo;
 import com.demo.service.UserService;
+
 @Service
 public class UserServiceImpl implements UserService {
 
 	@Autowired
 	UserRepo repo;
-	
+
 	@Override
 	public void addOrUpdateUser(User u) {
 		repo.save(u);
@@ -21,7 +22,7 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public List<User> getAllUser() {
-		
+
 		return repo.findAll();
 	}
 
@@ -31,10 +32,8 @@ public class UserServiceImpl implements UserService {
 		return repo.findById(userId).orElseThrow();
 	}
 
-	
 	@Override
-	public User login(String email, String pass) {
-		// TODO Auto-generated method stub
+	public User findByEmailAndPassword(String email, String pass) {
 		return repo.findByEmailAndPassword(email, pass);
 	}
 

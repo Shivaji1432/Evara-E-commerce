@@ -19,11 +19,11 @@ public class User {
 	@JoinColumn(name = "r_id")
 	private Role roles;
 
-	@OneToMany(mappedBy = "users", cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
 	List<Order> orders;
 	
-	@OneToMany(mappedBy = "users", cascade = CascadeType.ALL)
-	List<Cart> carts;
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+	List<Cart> cart;
 
 	public int getId() {
 		return id;
@@ -82,11 +82,11 @@ public class User {
 	}
 
 	public List<Cart> getCarts() {
-		return carts;
+		return cart;
 	}
 
-	public void setCarts(List<Cart> carts) {
-		this.carts = carts;
+	public void setCarts(List<Cart> cart) {
+		this.cart = cart;
 	}
 	
 }

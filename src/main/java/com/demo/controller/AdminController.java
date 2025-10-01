@@ -2,7 +2,6 @@ package com.demo.controller;
 
 import com.demo.model.Category;
 import com.demo.model.Product;
-import com.demo.model.User;
 
 import com.demo.service.CategoryService;
 import com.demo.service.ProductService;

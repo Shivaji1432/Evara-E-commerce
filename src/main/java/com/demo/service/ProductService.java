@@ -12,4 +12,6 @@ public interface ProductService{
 	Product getProductById(int productsId);
 	
 	void deleteProduct(int id);
+	
+	List<Product> getProductByCategoryId(int id);
 }

@@ -12,5 +12,5 @@ public interface UserService {
 	
 	User getUserById(int userId);
 	
-	User login(String email,String pass);
+	User findByEmailAndPassword(String email,String pass);
 }

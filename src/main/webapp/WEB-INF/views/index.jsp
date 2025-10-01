@@ -49,7 +49,7 @@
 			<div class="categories__container swiper">
 				<div class="swiper-wrapper">
 					<c:forEach var="cat" items="${categories }">
-						<a href="shop" class="category__item swiper-slide"> <img
+						<a href="shop?cid=${cat.id }" class="category__item swiper-slide"> <img
 							src="category_img/${cat.image}" alt="${cat.name }"
 							class="category_img" />
 							<h3 class="category__title">${cat.name }</h3>
@@ -90,7 +90,7 @@
 											class="fi fi-rs-shuffle"></i>
 										</a>
 									</div>
-									<div class="product__badge light-pink">Hot</div>
+									<div class="product__badge light-pink">New</div>
 								</div>
 								<div class="product__content">
 									<span class="product__category">${dt.category.name}</span> <a
@@ -105,7 +105,7 @@
 									<div class="product__price flex">
 										<span class="new__price">${dt.price}</span> 
 									</div>
-									<a href="#" class="action__btn cart__btn"
+									<a href="addcart?pid=${dt.id}" class="action__btn cart__btn"
 										aria-label="Add To Cart"> <i
 										class="fi fi-rs-shopping-bag-add"></i>
 									</a>
