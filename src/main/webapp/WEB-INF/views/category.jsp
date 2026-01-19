@@ -12,14 +12,12 @@
 <title>PlainAdmin Demo | Bootstrap 5 Admin Template</title>
 
 <!-- ========== All CSS files linkup ========= -->
-<link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-<link rel="stylesheet" href="assets/css/lineicons.css" rel="stylesheet"
-	type="text/css" />
-<link rel="stylesheet" href="assets/css/materialdesignicons.min.css"
-	rel="stylesheet" type="text/css" />
-<link rel="stylesheet" href="assets/css/fullcalendar.css" />
-<link rel="stylesheet" href="assets/css/fullcalendar.css" />
-<link rel="stylesheet" href="assets/css/main.css" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/bootstrap.min.css" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/lineicons.css" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/materialdesignicons.min.css"/>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/fullcalendar.css" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/fullcalendar.css" />
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/main.css" />
 </head>
 <body>
 	<!-- ======== Preloader =========== -->
@@ -398,15 +396,16 @@
 	<!-- ======== main-wrapper end =========== -->
 
 	<!-- ========= All Javascript files linkup ======== -->
-	<script src="assets/js/bootstrap.bundle.min.js"></script>
-	<script src="assets/js/Chart.min.js"></script>
-	<script src="assets/js/dynamic-pie-chart.js"></script>
-	<script src="assets/js/moment.min.js"></script>
-	<script src="assets/js/fullcalendar.js"></script>
-	<script src="assets/js/jvectormap.min.js"></script>
-	<script src="assets/js/world-merc.js"></script>
-	<script src="assets/js/polyfill.js"></script>
-	<script src="assets/js/main1.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/Chart.min.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/dynamic-pie-chart.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/moment.min.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/fullcalendar.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/jvectormap.min.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/world-merc.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/polyfill.js"></script>
+	<script src="${pageContext.request.contextPath}/assets/js/main1.js"></script>
+
 
 	<script>
       // ======== jvectormap activation

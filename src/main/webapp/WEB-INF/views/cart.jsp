@@ -157,42 +157,8 @@ const payment = (total) => {
 			</div>
 
 			<div class="divider">
-				<i class="fi fi-rs-fingerprint"></i>
+				
 			</div>
-
-			<div class="cart__group grid">
-				<div>
-					<div class="cart__shippinp">
-						<h3 class="section__title">Calculate Shipping</h3>
-						<form action="" class="form grid">
-							<input type="text" class="form__input"
-								placeholder="State / Country" />
-							<div class="form__group grid">
-								<input type="text" class="form__input" placeholder="City" /> <input
-									type="text" class="form__input" placeholder="PostCode" />
-							</div>
-							<div class="form__btn">
-								<button class="btn flex btn--sm">
-									<i class="fi-rs-shuffle"></i> Update
-								</button>
-							</div>
-						</form>
-					</div>
-					<div class="cart__coupon">
-						<h3 class="section__title">Apply Coupon</h3>
-						<form action="" class="coupon__form form grid">
-							<div class="form__group grid">
-								<input type="text" class="form__input"
-									placeholder="Enter Your Coupon" />
-								<div class="form__btn">
-									<button class="btn flex btn--sm">
-										<i class="fi-rs-label"></i> Aplly
-									</button>
-								</div>
-							</div>
-						</form>
-					</div>
-				</div>
 
 				<c:set var="subtotal" value="0" />
 				<c:forEach var="dt" items="${carts}">
@@ -228,22 +194,7 @@ const payment = (total) => {
 			</div>
 		</section>
 
-		<!--=============== NEWSLETTER ===============-->
-		<section class="newsletter section">
-			<div class="newsletter__container container grid">
-				<h3 class="newsletter__title flex">
-					<img src="./assets/img/icon-email.svg" alt=""
-						class="newsletter__icon" /> Sign in to Newsletter
-				</h3>
-				<p class="newsletter__description">...and receive $25 coupon for
-					first shopping.</p>
-				<form action="" class="newsletter__form">
-					<input type="text" placeholder="Enter Your Email"
-						class="newsletter__input" />
-					<button type="submit" class="newsletter__btn">Subscribe</button>
-				</form>
-			</div>
-		</section>
+		
 	</main>
 
 	<!--=============== FOOTER ===============-->

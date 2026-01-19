@@ -20,9 +20,7 @@
 					<li class="nav__item"><a href="shop" class="nav__link">Shop</a>
 					</li>
 					<li class="nav__item"><a href="accounts" class="nav__link">My
-							Account</a></li>
-					<li class="nav__item"><a href="compare" class="nav__link">Compare</a>
-					</li>
+							Account</a>
 					<c:if test="${empty sessionScope.userLoggedIn}">
 						<!-- Show when NOT logged in -->
 						<li class="nav__item"><a href="loginRegister"

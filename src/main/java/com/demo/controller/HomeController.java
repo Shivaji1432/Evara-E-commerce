@@ -8,12 +8,12 @@ import java.util.List;
 import org.apache.logging.log4j.CloseableThreadContext.Instance;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.demo.model.Cart;
@@ -21,13 +21,17 @@ import com.demo.model.Category;
 import com.demo.model.Order;
 import com.demo.model.OrderDetails;
 import com.demo.model.Product;
+import com.demo.model.Role;
 import com.demo.model.User;
+import com.demo.model.Wishlist;
 import com.demo.service.CartService;
 import com.demo.service.CategoryService;
 import com.demo.service.OrderDetailsService;
 import com.demo.service.OrderService;
 import com.demo.service.ProductService;
+import com.demo.service.RoleService;
 import com.demo.service.UserService;
+import com.demo.service.WishlistService;
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
 
@@ -50,6 +54,9 @@ public class HomeController {
 
 	@Autowired
 	UserService userService;
+
+	@Autowired
+	RoleService roleService;
 	
 	@Autowired
 	OrderService orderService;
@@ -57,6 +64,9 @@ public class HomeController {
 	@Autowired
 	OrderDetailsService detailsService;
 
+	@Autowired
+	WishlistService wishlistService;
+	
 	@GetMapping("/")
 	public String index(Model model) {
 		model.addAttribute("categories", categoryService.getAllCategories());
@@ -76,21 +86,23 @@ public class HomeController {
 //***************************************************************************************//
 	@GetMapping("/cart")
 	public String cart(Model model, HttpSession session) {
-	    user = (User) session.getAttribute("userLoggedIn");
-		if (user == null)
-			return "redirect:/loginRegister";
+	    User user = (User) session.getAttribute("userLoggedIn");
+	    if (user == null || !"USER".equalsIgnoreCase(user.getRoles().getRoleName()))
+	        return "redirect:/loginRegister";
 
-		List<Cart> carts = cartService.cartByUser(user);
-		model.addAttribute("carts", carts);
-		return "cart";
+	    List<Cart> carts = cartService.cartByUser(user);
+	    model.addAttribute("carts", carts);
+	    return "cart";
 	}
+
 
 	@GetMapping("/addcart")
 	public String addCart(@RequestParam("pid") int id, HttpSession session) {
-		User user = (User) session.getAttribute("userLoggedIn");
-		if (user == null) {
-			return "redirect:/loginRegister";
-		}
+		 User user = (User) session.getAttribute("userLoggedIn");
+		    if (user == null || !"USER".equalsIgnoreCase(user.getRoles().getRoleName())) {
+		        return "redirect:/loginRegister";
+		    }
+
 
 		User u = userService.getUserById(user.getId());
 		Product p = productService.getProductById(id);
@@ -147,10 +159,11 @@ public class HomeController {
 	@GetMapping("/makeorder")
 	public void makeOrder(HttpServletResponse resp,HttpServletRequest req ,HttpSession session ) throws IOException {
 		PrintWriter pw=resp.getWriter();
-		User user = (User) session.getAttribute("userLoggedIn");
-		if (user == null) {
-			pw.append("User not LoggegIn");
-		}
+		 User user = (User) session.getAttribute("userLoggedIn");
+		    if (user == null || !"USER".equalsIgnoreCase(user.getRoles().getRoleName())) {
+		       pw.append("User Not LoggedIn");
+		    }
+
 		String payid=req.getParameter("payid");
 		User u=userService.getUserById(user.getId());
 		Order ord=new Order();
@@ -184,15 +197,6 @@ public class HomeController {
 	}
 
 //***************************************************************************************//
-	@GetMapping("/checkout")
-	public String checkout(Model model) {
-		return "checkout";
-	}
-
-	@GetMapping("/compare")
-	public String compare(Model model) {
-		return "compare";
-	}
 
 	@GetMapping("/details")
 	public String details(Model model, @RequestParam("pid") int pid) {
@@ -210,17 +214,22 @@ public class HomeController {
 
 	@PostMapping("/login")
 	public String loginUser(@RequestParam("email") String email, @RequestParam("pass") String pass, HttpSession session,
-			Model model) {
-		User user = userService.findByEmailAndPassword(email, pass);
-		if (user != null) {
-			session.setAttribute("userLoggedIn", user);
-			return "redirect:/";
-		} else {
-			model.addAttribute("error", "Invalid email or password");
-			return "loginRegister";
-		}
-
+	        Model model) {
+	    User user = userService.findByEmailAndPassword(email, pass);
+	    if (user != null) {
+	        session.setAttribute("userLoggedIn", user);
+	        String roleName = user.getRoles().getRoleName();
+	        if ("ADMIN".equalsIgnoreCase(roleName)) {
+	            return "redirect:/admin/dashboard";
+	        } else {
+	            return "redirect:/"; // user home
+	        }
+	    } else {
+	        model.addAttribute("error", "Invalid email or password");
+	        return "loginRegister";
+	    }
 	}
+
 
 	@GetMapping("/logout")
 	public String userLogout(HttpSession session) {
@@ -229,44 +238,108 @@ public class HomeController {
 	}
 
 	@PostMapping("/adduser")
-	public String addUsers(@RequestParam("uname") String uname, @RequestParam("email") String email,
-			@RequestParam("phone") String phone, @RequestParam("pass") String pass, Model model) {
-		User user = new User();
-		user.setName(uname);
-		user.setEmail(email);
-		user.setPhone(phone);
-		user.setPassword(pass);
+	public String addUsers(@RequestParam("uname") String uname,
+	                       @RequestParam("email") String email,
+	                       @RequestParam("phone") String phone,
+	                       @RequestParam("pass") String pass,
+	                       @RequestParam(value="role", defaultValue="USER") String roleName, // default USER
+	                       Model model) {
 
-		model.addAttribute("msg", "Register Successfully !!!");
-		/*
-		 * model.addAttribute("user",new User()); only required when using spring form
-		 */
-		userService.addOrUpdateUser(user);
+	    // Fetch Role from DB
+	    Role role = roleService.getRoleByName(roleName);
+	    if (role == null) {
+	        model.addAttribute("error", "Invalid role selected!");
+	        return "loginRegister";
+	    }
 
-		return "loginRegister";
+	    User user = new User();
+	    user.setName(uname);
+	    user.setEmail(email);
+	    user.setPhone(phone);
+	    user.setPassword(pass);
+	    user.setRoles(role);
+
+	    userService.addOrUpdateUser(user);
+	    model.addAttribute("msg", "Registered Successfully with role: " + role.getRoleName());
+
+	    return "loginRegister";
 	}
+
+
 
 	/*********************** user end **************************/
 
 	/*********************** Shop Start **************************/
 	@GetMapping("/shop")
-	public String shop(@RequestParam(value = "cid", defaultValue = "0") int id, Model model) {
-		List<Category> categories = categoryService.getAllCategories();
-		List<Product> products;
-		if (id > 0) {
-			products = productService.getProductByCategoryId(id);
-		} else {
-			products = productService.getAllProducts();
-		}
-		model.addAttribute("categories", categories);
-		model.addAttribute("products", products);
-		return "shop";
+	public String shop(
+	        @RequestParam(value = "cid", defaultValue = "0") int cid,
+	        @RequestParam(value = "page", defaultValue = "1") int page,
+	        @RequestParam(value = "size", defaultValue = "6") int size,
+	        Model model) {
+
+		size=8;
+	    Page<Product> productPage;
+
+	    if (cid > 0) {
+	        productPage = productService.getProductsByCategoryPaginated(cid, page, size);
+	    } else {
+	        productPage = productService.getAllProductsPaginated(page, size);
+	    }
+
+	    model.addAttribute("products", productPage.getContent());
+	    model.addAttribute("currentPage", page);
+	    model.addAttribute("totalPages", productPage.getTotalPages());
+
+	    // IMPORTANT COUNTS
+	    model.addAttribute("totalProducts", productPage.getTotalElements());
+	    model.addAttribute("cid", cid);
+
+	    return "shop"; // or shop.jsp
 	}
+
 
 	/*********************** user end **************************/
 	@GetMapping("/wishlist")
-	public String wishlist(Model model) {
-		return "wishlist";
+	public String wishlist(Model model, HttpSession session) {
+	    User user = (User) session.getAttribute("userLoggedIn");
+	    if (user == null || !"USER".equalsIgnoreCase(user.getRoles().getRoleName())) {
+	        return "redirect:/loginRegister";
+	    }
+
+	    List<Wishlist> wishlists = wishlistService.getUserWishlist(user);
+	    model.addAttribute("wishlist", wishlists);
+	    return "wishlist";
+	}
+
+	@GetMapping("/addwishlist")
+	public String addWishlist(@RequestParam("pid") int id, HttpSession session) {
+		 User user = (User) session.getAttribute("userLoggedIn");
+		    if (user == null || !"USER".equalsIgnoreCase(user.getRoles().getRoleName())) {
+		        return "redirect:/loginRegister";
+		    }
+
+
+	    User u = userService.getUserById(user.getId());
+	    Product p = productService.getProductById(id);
+
+	    Wishlist wishlist = new Wishlist();
+	    wishlist.setUser(u);
+	    wishlist.setProduct(p);
+
+	    wishlistService.addToWishlist(wishlist);
+
+	    return "redirect:/wishlist";
+	}
+
+	@GetMapping("/removewishlist")
+	public String removeWishlist(@RequestParam("pid") int pid, HttpSession session) {
+		 User user = (User) session.getAttribute("userLoggedIn");
+		    if (user == null || !"USER".equalsIgnoreCase(user.getRoles().getRoleName())) {
+		        return "redirect:/loginRegister";
+		    }
+
+	    wishlistService.removeFromWishlist(pid);
+	    return "redirect:/wishlist";
 	}
 
 }

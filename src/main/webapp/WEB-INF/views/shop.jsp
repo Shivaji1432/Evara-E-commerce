@@ -38,8 +38,9 @@
 
 		<!--=============== PRODUCTS ===============-->
 		<section class="products container section--lg">
+			<!-- TOTAL COUNT -->
 			<p class="total__products">
-				We found <span></span> items for you!
+				We found <span>${totalProducts}</span> items for you!
 			</p>
 			<div class="products__container grid">
 				<c:forEach var="dt" items="${products}">
@@ -54,8 +55,8 @@
 							<div class="product__actions">
 								<a href="#" class="action__btn" aria-label="Quick View"> <i
 									class="fi fi-rs-eye"></i>
-								</a> <a href="#" class="action__btn" aria-label="Add to Wishlist">
-									<i class="fi fi-rs-heart"></i>
+								</a> <a href="addwishlist?pid=${dt.id }" class="action__btn"
+									aria-label="Add to Wishlist"> <i class="fi fi-rs-heart"></i>
 								</a> <a href="#" class="action__btn" aria-label="Compare"> <i
 									class="fi fi-rs-shuffle"></i>
 								</a>
@@ -76,7 +77,7 @@
 							<div class="product__price flex">
 								<span class="new__price">Rs.${dt.price}</span>
 							</div>
-							<a href="addToCart?pid=${dt.id}" class="action__btn cart__btn"
+							<a href="addcart?pid=${dt.id}" class="action__btn cart__btn"
 								aria-label="Add To Cart"> <i
 								class="fi fi-rs-shopping-bag-add"></i>
 							</a>
@@ -86,15 +87,23 @@
 
 			</div>
 			<ul class="pagination">
-				<li><a href="#" class="pagination__link active">01</a></li>
-				<li><a href="#" class="pagination__link">02</a></li>
-				<li><a href="#" class="pagination__link">03</a></li>
-				<li><a href="#" class="pagination__link">...</a></li>
-				<li><a href="#" class="pagination__link">16</a></li>
-				<li><a href="#" class="pagination__link icon"> <i
-						class="fi-rs-angle-double-small-right"></i>
-				</a></li>
+				<c:if test="${currentPage > 1}">
+					<li><a href="shop?cid=${cid}&page=${currentPage-1}"
+						class="pagination__link">Prev</a></li>
+				</c:if>
+
+				<c:forEach var="i" begin="1" end="${totalPages}">
+					<li><a href="shop?cid=${cid}&page=${i}"
+						class="pagination__link ${i == currentPage ? 'active' : ''}">${i}</a>
+					</li>
+				</c:forEach>
+
+				<c:if test="${currentPage < totalPages}">
+					<li><a href="shop?cid=${cid}&page=${currentPage+1}"
+						class="pagination__link">Next</a></li>
+				</c:if>
 			</ul>
+
 		</section>
 
 		<!--=============== NEWSLETTER ===============-->
